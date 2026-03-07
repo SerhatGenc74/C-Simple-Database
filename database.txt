@@ -1,0 +1,5 @@
+1 , sa , das, 2, 1
+1 , dsadas , dasds, 2, 1
+1 , Berkaykaya , kaydım, 2, 1
+1 , nasıl , yani, 2, 1
+1 , harika , birad, 2, 1

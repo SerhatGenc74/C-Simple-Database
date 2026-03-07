@@ -1,22 +1,20 @@
 #include "Listening.h"
 #include "UserEvent.h"
+#include "Action.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-
-
-int main()
+int main(int argc,char *argv[] )
 {
-    FILE *fptr;
-    USER_EVENT userevent;
+    
+    USER_EVENT userevent = NOTHING;
     while ((userevent != QUIT))
     {
         ShowMainMenu();
         scanf("%d",&userevent);
         GoSelectedMenu(userevent);
-
-
-        return 0;
+        
     }
+    return 0;
     
 }

@@ -1,10 +1,12 @@
-
+#ifndef USEREVENT_H
+#define USEREVENT_H
 typedef enum {
     QUIT,
     ADD,
     UPDATE,
     REMOVE,
     READ,
-    NOTHING,
-    RETURN
+    NOTHING
 } USER_EVENT;
+
+#endif 
