@@ -9,7 +9,6 @@
         src/Listening.c
         src/Action.c
  )
- 
  target_compile_options(DATABASE PRIVATE -Wall -Wextra)
-
+ 
  target_include_directories(DATABASE PRIVATE inc)

@@ -1,5 +1,6 @@
 #include "UserEvent.h"
 #include "Action.h"
+#include <string.h>
 
 void ShowMainMenu()
 {
@@ -29,23 +30,40 @@ void AddMusic(Music_t *music1)
             music1->song, 
             music1->singer, 
             music1->difficulty, 
-            music1->is_learned);
+            music1->is_learned); 
 
         fclose(fptr);
         printf("successfully writed");
         
         
-
     }
 
 
 }
+void ReadAllMusic()
+{
+    FILE *file;
+    file = fopen("database.txt","r");
+    char text[256];
+    
+    rewind(file);
+    
+    while (fgets(text,256,file) != NULL)
+    {
+        printf("%s",text);
+
+    }
+    fclose(file);
+    
+}
 
 void ShowRemoveMenu()
 {
+    
 }
 void ShowUpdateMenu()
 {
+    
 }
 void ShowListMenu()
 {
@@ -71,10 +89,15 @@ void GoSelectedMenu(USER_EVENT event)
         addmusic.id = 1;
         addmusic.is_learned = 1;
         addmusic.difficulty = medium;
-        printf("Write a song name\n");
-        scanf("%s", addmusic.song);
-        printf("Write a songer name\n");
-        scanf("%s", addmusic.singer);
+        
+        printf("Write a song name : ");
+        fgets(addmusic.song,sizeof(addmusic.song),stdin);
+        addmusic.song[strcspn(addmusic.song, "\n")] = 0;
+        
+        printf("Write a songer name : ");
+        fgets(addmusic.singer,sizeof(addmusic.singer),stdin);
+        addmusic.singer[strcspn(addmusic.singer, "\n")] = 0;
+
         AddMusic(&addmusic);
         break;
     }
@@ -83,7 +106,9 @@ void GoSelectedMenu(USER_EVENT event)
         break;
     case REMOVE:
         break;
-
+    case READ:
+        ReadAllMusic();
+        break;
     default:
         break;
     }
