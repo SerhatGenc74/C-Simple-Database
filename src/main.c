@@ -1,9 +1,9 @@
-#include "Listening.h"
-#include "UserEvent.h"
-#include "Action.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "Menu.h"
+#include "Types.h"
 
 int main(int argc,char *argv[] )
 {
@@ -17,7 +17,7 @@ int main(int argc,char *argv[] )
         if (fgets(text,sizeof(text),stdin))
         {
         text[strcspn(text,"\n")] = 0;
-        temp = atoi(text);
+        temp = atoi(text); 
         userevent = (USER_EVENT)temp;
         GoSelectedMenu(userevent);
 

@@ -6,8 +6,8 @@
  target_sources(DATABASE
     PRIVATE
         src/main.c
-        src/Listening.c
-        src/Action.c
+        src/Database.c
+        src/Menu.c
  )
  target_compile_options(DATABASE PRIVATE -Wall -Wextra)
  
