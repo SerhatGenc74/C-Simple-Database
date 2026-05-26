@@ -1,6 +1,6 @@
 #include "client.h"
 
-void StartCommunicate(char* port)
+void StartCommunicate(char *port)
 {
     struct addrinfo info, *res;
     int sockfd;
@@ -22,26 +22,26 @@ void StartCommunicate(char* port)
         perror("Error occured connect method ");
     }
     while (1)
-    {   
-        
-        printf("Bir mesaj Yazin: ");
-        fgets(message_buffer,sizeof message_buffer,stdin);
-        message_buffer[strcspn(message_buffer, "\n")] = 0;
-        send(sockfd,message_buffer,strlen(message_buffer),0);
+    {
 
-        if (strcmp(message_buffer, "q") == 0) break;
-        
-        memset(&message_buffer,0,sizeof message_buffer);
-        int bytes = recv(sockfd,message_buffer,sizeof message_buffer,0);
-        printf("Gelen Mesajiniz: %s  \n",message_buffer);
-        if (bytes <= 0) {
-            printf("Sunucu bağlantıyı kesti.\n");
+        printf("Bir mesaj Yazin: ");
+        fgets(message_buffer, sizeof message_buffer, stdin);
+        message_buffer[strcspn(message_buffer, "\n")] = 0;
+        send(sockfd, message_buffer, strlen(message_buffer), 0);
+
+        if (strcmp(message_buffer, "q") == 0)
+            break;
+
+        memset(&message_buffer, 0, sizeof message_buffer);
+        int bytes = recv(sockfd, message_buffer, sizeof message_buffer, 0);
+        printf("Gelen Mesajiniz: %s  \n", message_buffer);
+        if (bytes <= 0)
+        {
+            printf("Sunucu bağlantiyi kesti.\n");
             break;
         }
 
         printf("\n[SUNUCUDAN]: %s\n", message_buffer);
-        
     }
     close(sockfd);
-       
 }

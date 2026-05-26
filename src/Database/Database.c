@@ -38,7 +38,7 @@ void DB_ReadAllMusic()
     if (ferror(file)) {
         puts("Okuma sirasinda bir hata olustu.");
     } else if (feof(file)) {
-        puts("--- Tum kayitlar listelendi (EOF) ---");
+       
     }
     
     fclose(file);

@@ -5,10 +5,11 @@
 
  target_sources(DATABASE
     PRIVATE
-        src/main.c
-        src/Database.c
-        src/Menu.c
+        src/Database/main.c
+        src/Database/Database.c
+        src/Database/Menu.c
  )
+ 
  target_compile_options(DATABASE PRIVATE -Wall -Wextra)
  
  target_include_directories(DATABASE PRIVATE inc)
